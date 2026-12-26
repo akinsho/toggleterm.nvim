@@ -286,7 +286,8 @@ function Terminal:_display_name() return self.display_name or vim.split(self.nam
 function Terminal:close()
   if self.on_close then self:on_close() end
   ui.close(self)
-  ui.stopinsert()
+  -- Closing a float while opening another terminal must not reset its input mode.
+  if api.nvim_get_current_buf() == self.bufnr then ui.stopinsert() end
   ui.update_origin_window(self.window)
 end
 
